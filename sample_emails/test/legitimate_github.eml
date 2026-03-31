@@ -1,0 +1,126 @@
+Return-Path: <notifications@github.com>
+Received: from mail.github.com (140.82.112.3) by mx.company.com
+	Mon, 20 Nov 2023 10:15:22 +0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com;
+	s=pf2014; t=1700448922;
+	h=from:to:subject:date:message-id:mime-version;
+	bh=abc123def456ghi789jkl012mno345pqr678stu901vwx234yz=;
+	b=DEFghi789JKLmno345PQRstu901VWXyz234ABCdef567GHI890abc
+From: GitHub <notifications@github.com>
+To: developer@company.com
+Subject: [company/email-security] Pull request merged: Fix authentication bug
+Date: Mon, 20 Nov 2023 10:15:00 +0700
+Message-ID: <20231120101500.54321@github.com>
+Authentication-Results: mx.company.com;
+	spf=pass (sender IP is 140.82.112.3) smtp.mailfrom=github.com;
+	dkim=pass (signature was verified) header.d=github.com;
+	dmarc=pass action=none header.from=github.com;
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="github123"
+
+--github123
+Content-Type: text/plain; charset=UTF-8
+
+Pull Request Merged
+
+Your pull request #247 "Fix authentication validation in login module" has been successfully merged into the main branch.
+
+Repository: company/email-security
+Branch: feature/auth-fix → main
+Merged by: john.doe@company.com
+Time: November 20, 2023 10:15 AM
+
+Changes:
+- Fixed null pointer exception in authentication service
+- Added input validation for login credentials  
+- Updated unit tests for auth module
+- Improved error handling
+
+Files changed: 5
+Lines added: 47
+Lines removed: 23
+
+You can view the merged changes at:
+https://github.com/company/email-security/pull/247
+
+Next steps:
+- The CI/CD pipeline is running automated tests
+- Deployment to staging environment will begin shortly
+- Production deployment scheduled for tomorrow at 2 PM
+
+Thank you for your contribution!
+
+GitHub Team
+
+--
+You're receiving this because you authored the pull request.
+Unsubscribe: https://github.com/notifications/unsubscribe/ABC123DEF456
+
+--github123
+Content-Type: text/html; charset=UTF-8
+
+<html>
+<head>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.header { background-color: #24292e; color: white; padding: 20px; }
+.content { padding: 20px; }
+.merge-info { background-color: #28a745; color: white; padding: 10px; border-radius: 5px; }
+.changes { background-color: #f6f8fa; padding: 15px; border-left: 3px solid #28a745; }
+</style>
+</head>
+<body>
+
+<div class="header">
+<h2>🎉 Pull Request Merged</h2>
+</div>
+
+<div class="content">
+<div class="merge-info">
+<h3>✅ Successfully merged #247</h3>
+<p><strong>Fix authentication validation in login module</strong></p>
+</div>
+
+<h4>Repository Information:</h4>
+<ul>
+<li><strong>Repository:</strong> company/email-security</li>
+<li><strong>Branch:</strong> feature/auth-fix → main</li>
+<li><strong>Merged by:</strong> john.doe@company.com</li>
+<li><strong>Time:</strong> November 20, 2023 10:15 AM</li>
+</ul>
+
+<div class="changes">
+<h4>📋 Summary of Changes:</h4>
+<ul>
+<li>Fixed null pointer exception in authentication service</li>
+<li>Added input validation for login credentials</li>
+<li>Updated unit tests for auth module</li>
+<li>Improved error handling</li>
+</ul>
+
+<p><strong>Files changed:</strong> 5 | <strong>Lines added:</strong> 47 | <strong>Lines removed:</strong> 23</p>
+</div>
+
+<h4>🔗 View Changes:</h4>
+<p><a href="https://github.com/company/email-security/pull/247">https://github.com/company/email-security/pull/247</a></p>
+
+<h4>🚀 Next Steps:</h4>
+<ul>
+<li>CI/CD pipeline is running automated tests</li>
+<li>Deployment to staging environment will begin shortly</li>
+<li>Production deployment scheduled for tomorrow at 2 PM</li>
+</ul>
+
+<p>Thank you for your contribution to the project!</p>
+
+<hr>
+<p style="color: #586069; font-size: 12px;">
+You're receiving this because you authored the pull request.<br>
+<a href="https://github.com/notifications/unsubscribe/ABC123DEF456">Unsubscribe from this repository</a>
+</p>
+
+</div>
+</body>
+</html>
+
+--github123--

@@ -1,0 +1,294 @@
+{
+  "summary": {
+    "total_emails": 4,
+    "successful_analyses": 3,
+    "failed_analyses": 1,
+    "threat_distribution": {
+      "LOW": 1,
+      "MEDIUM": 1,
+      "HIGH": 1,
+      "CRITICAL": 0
+    },
+    "high_risk_emails": 1,
+    "analysis_timestamp": "2025-10-03T13:39:44.288780"
+  },
+  "individual_results": [
+    {
+      "email_path": "sample_emails\\legitimate_github.eml",
+      "timestamp": "2025-10-03T13:39:44.184480",
+      "processing_time": 0.06,
+      "status": "success",
+      "stages": {
+        "parsing": {
+          "status": "success"
+        },
+        "rule_engine": {
+          "status": "success",
+          "rules_triggered": 0
+        },
+        "feature_extraction": {
+          "status": "success"
+        }
+      },
+      "rule_analysis": {
+        "total_score": 0,
+        "threat_level": "LOW",
+        "triggered_rules": [],
+        "rule_categories": {
+          "header_rules": [],
+          "url_rules": [],
+          "content_rules": [],
+          "security_rules": []
+        },
+        "recommendations": []
+      },
+      "final_assessment": {
+        "threat_level": "LOW",
+        "confidence_score": 0,
+        "risk_factors": [],
+        "recommendations": []
+      }
+    },
+    {
+      "email_path": "sample_emails\\phishing_gmail.eml",
+      "timestamp": "2025-10-03T13:39:44.240703",
+      "processing_time": 0.04,
+      "status": "success",
+      "stages": {
+        "parsing": {
+          "status": "success"
+        },
+        "rule_engine": {
+          "status": "success",
+          "rules_triggered": 5
+        },
+        "feature_extraction": {
+          "status": "success"
+        }
+      },
+      "rule_analysis": {
+        "total_score": 50,
+        "threat_level": "CRITICAL",
+        "triggered_rules": [
+          {
+            "name": "from_reply_mismatch",
+            "description": "From và Reply-To khác nhau",
+            "severity": "MEDIUM",
+            "score": 5,
+            "details": "From: \"gmail security team\" <security@gmai1.com>, Reply-To: verify-account@secure-gmail-verification.tk"
+          },
+          {
+            "name": "suspicious_domains",
+            "description": "Domain khả nghi hoặc typosquatting",
+            "severity": "HIGH",
+            "score": 10,
+            "details": "Suspicious domains: secure-gmail-verification.tk"
+          },
+          {
+            "name": "urgent_language",
+            "description": "Ngôn ngữ tạo cảm giác khẩn cấp",
+            "severity": "MEDIUM",
+            "score": 5,
+            "details": "Multiple urgent language indicators: 3"
+          },
+          {
+            "name": "credential_harvesting",
+            "description": "Yêu cầu thông tin đăng nhập",
+            "severity": "CRITICAL",
+            "score": 20,
+            "details": "Credential harvesting indicators: verify.*account"
+          },
+          {
+            "name": "failed_authentication",
+            "description": "Thất bại xác thực SPF/DKIM/DMARC",
+            "severity": "HIGH",
+            "score": 10,
+            "details": "Failed authentication: SPF, DKIM, DMARC"
+          }
+        ],
+        "rule_categories": {
+          "header_rules": [
+            {
+              "name": "from_reply_mismatch",
+              "description": "From và Reply-To khác nhau",
+              "severity": "MEDIUM",
+              "score": 5,
+              "details": "From: \"gmail security team\" <security@gmai1.com>, Reply-To: verify-account@secure-gmail-verification.tk"
+            }
+          ],
+          "url_rules": [
+            {
+              "name": "suspicious_domains",
+              "description": "Domain khả nghi hoặc typosquatting",
+              "severity": "HIGH",
+              "score": 10,
+              "details": "Suspicious domains: secure-gmail-verification.tk"
+            }
+          ],
+          "content_rules": [
+            {
+              "name": "urgent_language",
+              "description": "Ngôn ngữ tạo cảm giác khẩn cấp",
+              "severity": "MEDIUM",
+              "score": 5,
+              "details": "Multiple urgent language indicators: 3"
+            },
+            {
+              "name": "credential_harvesting",
+              "description": "Yêu cầu thông tin đăng nhập",
+              "severity": "CRITICAL",
+              "score": 20,
+              "details": "Credential harvesting indicators: verify.*account"
+            }
+          ],
+          "security_rules": [
+            {
+              "name": "failed_authentication",
+              "description": "Thất bại xác thực SPF/DKIM/DMARC",
+              "severity": "HIGH",
+              "score": 10,
+              "details": "Failed authentication: SPF, DKIM, DMARC"
+            }
+          ]
+        },
+        "recommendations": [
+          "🚨 Email có nguy cơ cao - KHÔNG mở attachments hoặc click links",
+          "📧 Báo cáo email này cho IT Security team",
+          "🔐 KHÔNG cung cấp username/password qua email",
+          "⚠️ Email không được xác thực - có thể giả mạo"
+        ]
+      },
+      "final_assessment": {
+        "threat_level": "HIGH",
+        "confidence_score": 50,
+        "risk_factors": [
+          "Rule violations: 50 points"
+        ],
+        "recommendations": [
+          "🚨 HIGH RISK - Do not interact with this email",
+          "🚨 Email có nguy cơ cao - KHÔNG mở attachments hoặc click links",
+          "📧 Báo cáo email này cho IT Security team",
+          "🔐 KHÔNG cung cấp username/password qua email",
+          "⚠️ Email không được xác thực - có thể giả mạo"
+        ]
+      }
+    },
+    {
+      "email_path": "sample_emails\\spam_advertising.eml",
+      "timestamp": "2025-10-03T13:39:44.284534",
+      "processing_time": 0.0,
+      "status": "error",
+      "stages": {},
+      "error": "unknown encoding: unknown-8bit"
+    },
+    {
+      "email_path": "sample_emails\\spear_phishing_ceo.eml",
+      "timestamp": "2025-10-03T13:39:44.285135",
+      "processing_time": 0.0,
+      "status": "success",
+      "stages": {
+        "parsing": {
+          "status": "success"
+        },
+        "rule_engine": {
+          "status": "success",
+          "rules_triggered": 4
+        },
+        "feature_extraction": {
+          "status": "success"
+        }
+      },
+      "rule_analysis": {
+        "total_score": 40,
+        "threat_level": "HIGH",
+        "triggered_rules": [
+          {
+            "name": "suspicious_subject",
+            "description": "Subject chứa keywords khả nghi",
+            "severity": "MEDIUM",
+            "score": 5,
+            "details": "Suspicious pattern: wire.*transfer"
+          },
+          {
+            "name": "urgent_language",
+            "description": "Ngôn ngữ tạo cảm giác khẩn cấp",
+            "severity": "MEDIUM",
+            "score": 5,
+            "details": "Multiple urgent language indicators: 3"
+          },
+          {
+            "name": "financial_fraud",
+            "description": "Lừa đảo tài chính",
+            "severity": "CRITICAL",
+            "score": 20,
+            "details": "Financial fraud indicators: 3"
+          },
+          {
+            "name": "failed_authentication",
+            "description": "Thất bại xác thực SPF/DKIM/DMARC",
+            "severity": "HIGH",
+            "score": 10,
+            "details": "Failed authentication: SPF, DKIM, DMARC"
+          }
+        ],
+        "rule_categories": {
+          "header_rules": [
+            {
+              "name": "suspicious_subject",
+              "description": "Subject chứa keywords khả nghi",
+              "severity": "MEDIUM",
+              "score": 5,
+              "details": "Suspicious pattern: wire.*transfer"
+            }
+          ],
+          "url_rules": [],
+          "content_rules": [
+            {
+              "name": "urgent_language",
+              "description": "Ngôn ngữ tạo cảm giác khẩn cấp",
+              "severity": "MEDIUM",
+              "score": 5,
+              "details": "Multiple urgent language indicators: 3"
+            },
+            {
+              "name": "financial_fraud",
+              "description": "Lừa đảo tài chính",
+              "severity": "CRITICAL",
+              "score": 20,
+              "details": "Financial fraud indicators: 3"
+            }
+          ],
+          "security_rules": [
+            {
+              "name": "failed_authentication",
+              "description": "Thất bại xác thực SPF/DKIM/DMARC",
+              "severity": "HIGH",
+              "score": 10,
+              "details": "Failed authentication: SPF, DKIM, DMARC"
+            }
+          ]
+        },
+        "recommendations": [
+          "🚨 Email có nguy cơ cao - KHÔNG mở attachments hoặc click links",
+          "📧 Báo cáo email này cho IT Security team",
+          "💰 Xác minh thông tin tài chính qua kênh chính thức",
+          "⚠️ Email không được xác thực - có thể giả mạo"
+        ]
+      },
+      "final_assessment": {
+        "threat_level": "MEDIUM",
+        "confidence_score": 40,
+        "risk_factors": [
+          "Rule violations: 40 points"
+        ],
+        "recommendations": [
+          "⚠️ CAUTION - Verify sender before taking action",
+          "🚨 Email có nguy cơ cao - KHÔNG mở attachments hoặc click links",
+          "📧 Báo cáo email này cho IT Security team",
+          "💰 Xác minh thông tin tài chính qua kênh chính thức",
+          "⚠️ Email không được xác thực - có thể giả mạo"
+        ]
+      }
+    }
+  ]
+}

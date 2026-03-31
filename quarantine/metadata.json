@@ -1,0 +1,148 @@
+{
+  "quarantined_emails": [
+    {
+      "id": "3dc955fad0e7baa5a452abe6c5195be4",
+      "original_path": "uploads\\20251227_083118_1.eml",
+      "quarantine_path": "quarantine\\3dc955fad0e7baa5a452abe6c5195be4.eml",
+      "threat_level": "HIGH",
+      "reason": "Automated quarantine: HIGH threat",
+      "quarantined_at": "2025-12-27T08:31:41.945720",
+      "analysis_result": {
+        "email_path": "uploads\\20251227_083118_1.eml",
+        "timestamp": "2025-12-27T08:31:18.817880",
+        "processing_time": 0.35,
+        "status": "success",
+        "stages": {
+          "collection": {
+            "status": "success"
+          },
+          "parsing": {
+            "status": "success",
+            "components_found": 6
+          },
+          "rule_engine": {
+            "status": "success",
+            "rules_triggered": 4,
+            "threat_score": 60
+          },
+          "feature_extraction": {
+            "status": "success",
+            "features_count": 1068
+          },
+          "ml_classification": {
+            "status": "success",
+            "model_used": "xgboost"
+          },
+          "threat_intelligence": {
+            "status": "success"
+          },
+          "url_analysis": {
+            "status": "success"
+          },
+          "quarantine": {
+            "status": "success"
+          },
+          "notifications": {
+            "status": "success"
+          }
+        },
+        "headers": {
+          "from": "\"Martin Adamson\" <martin@srv0.ems.ed.ac.uk>",
+          "to": "zzzzteana@yahoogroups.com",
+          "subject": "Re: [zzzzteana] Nothing like mama used to make"
+        },
+        "body_snippet": "\n> I just had to jump in here as Carbonara is one of my favourites to make and \n> ask \n> what the hell are you supposed to use instead of cream? \n\nIsn't it just basically a mixture of beaten egg and b",
+        "rule_analysis": {
+          "total_score": 60,
+          "threat_level": "CRITICAL",
+          "triggered_rules": [
+            {
+              "name": "from_reply_mismatch",
+              "description": "From và Reply-To khác nhau",
+              "severity": "MEDIUM",
+              "score": 15,
+              "details": "From: \"martin adamson\" <martin@srv0.ems.ed.ac.uk>, Reply-To: zzzzteana@yahoogroups.com"
+            },
+            {
+              "name": "suspicious_routing",
+              "description": "Đường truyền email khả nghi",
+              "severity": "MEDIUM",
+              "score": 15,
+              "details": "Too many routing hops: 11"
+            },
+            {
+              "name": "dkim_none",
+              "description": "DKIM signature not found",
+              "severity": "MEDIUM",
+              "score": 15,
+              "details": "DKIM signature not found"
+            },
+            {
+              "name": "dmarc_none",
+              "description": "DMARC policy not found",
+              "severity": "MEDIUM",
+              "score": 15,
+              "details": "DMARC policy not found"
+            }
+          ],
+          "rule_categories": {
+            "header_rules": [
+              {
+                "name": "from_reply_mismatch",
+                "description": "From và Reply-To khác nhau",
+                "severity": "MEDIUM",
+                "score": 15,
+                "details": "From: \"martin adamson\" <martin@srv0.ems.ed.ac.uk>, Reply-To: zzzzteana@yahoogroups.com"
+              },
+              {
+                "name": "suspicious_routing",
+                "description": "Đường truyền email khả nghi",
+                "severity": "MEDIUM",
+                "score": 15,
+                "details": "Too many routing hops: 11"
+              }
+            ],
+            "security_rules": [
+              {
+                "name": "dkim_none",
+                "description": "DKIM signature not found",
+                "severity": "MEDIUM",
+                "score": 15,
+                "details": "DKIM signature not found"
+              },
+              {
+                "name": "dmarc_none",
+                "description": "DMARC policy not found",
+                "severity": "MEDIUM",
+                "score": 15,
+                "details": "DMARC policy not found"
+              }
+            ]
+          },
+          "sa_score": 30,
+          "sa_details": {
+            "spf": {
+              "status": "unknown",
+              "score": 0
+            },
+            "dkim": {
+              "status": "none",
+              "score": 15
+            },
+            "dmarc": {
+              "status": "none",
+              "score": 15
+            }
+          },
+          "recommendations": [
+            "🚨 Email có nguy cơ cao - KHÔNG mở attachments hoặc click links",
+            "📧 Báo cáo email này cho IT Security team",
+            "⚠️ Sender Authentication thất bại: DKIM, DMARC - Email có thể bị giả mạo",
+            "📧 From và Reply-To không khớp - Cẩn thận với reply",
+            "🛣️ Đường truyền email khả nghi - Có thể bị chuyển tiếp qua server lạ"
+          ]
+        },
+        "ml_analysis": {
+          "model": "xgboost",
+          "prediction": "ham",
+          "confidence": 

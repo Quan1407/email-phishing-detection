@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .floating-nav {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .main-wrapper {
+            padding: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .page-title-section {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+        }
+
+        .page-title-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.3), transparent);
+            border-radius: 50%;
+        }
+
+        .page-title-section h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title-section p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Timeline Layout */
+        .timeline-container {
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -30px;
+            border-left-color: rgba(30, 41, 59, 0.9);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -30px;
+            border-right-color: rgba(30, 41, 59, 0.9);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .timeline-dot {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: 5px solid #0f172a;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .timeline-item.high-risk .timeline-dot {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+
+        .timeline-item.medium-risk .timeline-dot {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+
+        .timeline-item.low-risk .timeline-dot {
+            background: linear-gradient(135deg, var(--success), #059669);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .threat-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .threat-low { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+        .threat-medium { background: rgba(245, 158, 11, 0.2); color: var(--warning); border: 1px solid var(--warning); }
+        .threat-high { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #f87171; }
+        .threat-critical { background: rgba(239, 68, 68, 0.3); color: var(--danger); border: 1px solid var(--danger); }
+
+        .stats-mini {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-mini-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .filter-pills {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+            color: white;
+        }
+
+        .actions-footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        .empty-timeline {
+            text-align: center;
+            padding: 6rem 2rem;
+            color: #94a3b8;
+        }
+
+        .empty-timeline i {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 968px) {
+            .timeline-line {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                padding-left: 4rem;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-content::before {
+                left: -30px !important;
+                right: auto !important;
+                border-right-color: rgba(30, 41, 59, 0.9) !important;
+                border-left-color: transparent !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-nav">
+        <a href="{{ url_for('index') }}" class="nav-btn"><i class="fas fa-home"></i></a>
+        <a href="{{ url_for('analysis_history_page') }}" class="nav-btn active"><i class="fas fa-history"></i></a>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="page-title-section">
+            <h1><i class="fas fa-history me-2"></i>Lịch sử phân tích</h1>
+            <p>{{ history|length }} phân tích gần nhất</p>
+        </div>
+
+        <div class="filter-pills">
+            <div class="filter-pill active" onclick="filterHistory('all', this)">Tất cả</div>
+            <div class="filter-pill" onclick="filterHistory('critical', this)">Critical</div>
+            <div class="filter-pill" onclick="filterHistory('high', this)">High</div>
+            <div class="filter-pill" onclick="filterHistory('medium', this)">Medium</div>
+            <div class="filter-pill" onclick="filterHistory('low', this)">Low</div>
+            <div class="filter-pill" onclick="filterHistory('error', this)">Lỗi</div>
+        </div>
+
+        {% if not history %}
+        <div class="empty-timeline">
+            <i class="fas fa-inbox"></i>
+            <h3 class="mb-3">Chưa có lịch sử phân tích</h3>
+            <p class="mb-4">Hãy tải lên email hoặc chạy demo để bắt đầu</p>
+            <a href="{{ url_for('index') }}" class="btn-action">
+                <i class="fas fa-plus me-2"></i>Bắt đầu phân tích
+            </a>
+        </div>
+        {% else %}
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            {% for item in history %}
+                {% set threat_level = item.get('final_assessment', {}).get('threat_level', '').lower() %}
+                {% set risk_class = 'high-risk' if threat_level in ['high', 'critical'] else 'medium-risk' if threat_level == 'medium' else 'low-risk' if threat_level == 'low' else 'error' %}
+                <div class="timeline-item {{ risk_class }}" data-threat="{{ threat_level }}" data-status="{{ item.get('status', 'unknown') }}">
+                    <div class="timeline-dot">
+                        {% if item.get('status') == 'success' %}
+                            <i class="fas fa-shield-alt"></i>
+                        {% else %}
+                            <i class="fas fa-exclamation-triangle"></i>
+                        {% endif %}
+                    </div>
+                    <div class="timeline-content">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h4 class="mb-1">
+                                    <i class="fas fa-envelope me-2"></i>
+                                    {{ item.get('email_path', 'Unknown').split('/')[-1] }}
+                                </h4>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>{{ item.get('timestamp', 'Unknown time') }}
+                                </small>
+                            </div>
+                            {% if item.get('status') == 'success' %}
+                                <span class="threat-badge threat-{{ threat_level }}">
+                                    {{ item.get('final_assessment', {}).get('threat_level', 'UNKNOWN') }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">ERROR</span>
+                            {% endif %}
+                        </div>
+                        {% if item.get('status') == 'success' %}
+                            {% set assessment = item.get('final_assessment', {}) %}
+                            <div class="stats-mini">
+                                <div class="stat-mini-item">
+                                    <i class="fas fa-percentage"></i>
+                                    <span>Tin cậy: {{ assessment.get('confidence_score', 0) }}%</span>
+                                </div>
+                                <div class="stat-mini-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Thời gian: {{ item.get('processing_time', 0) }}s</span>
+                                </div>
+                                {% if assessment.get('risk_factors') %}
+                                <div class="stat-mini-item">
+                                    <i class="fas fa-exclamation-triangle text-warning"></i>
+                                    <span>{{ assessment.get('risk_factors')|length }} yếu tố rủi ro</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="text-danger">
+                                <i class="fas fa-times-circle me-2"></i>
+                                {{ item.get('error', 'Unknown error')[:100] }}...
+                            </div>
+                        {% endif %}
+                        <button class="btn-action mt-3" data-bs-toggle="modal" data-bs-target="#detailModal" onclick="openDetail({{ loop.index0 }})">
+                            <i class="fas fa-eye me-2"></i>Xem chi tiết
+                        </button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="actions-footer">
+            <a href="{{ url_for('index') }}" class="btn-action me-2">
+                <i class="fas fa-home me-2"></i>Về Dashboard
+            </a>
+            <button onclick="exportHistory()" class="btn-action me-2" style="background: linear-gradient(135deg, var(--success), #059669);">
+                <i class="fas fa-download me-2"></i>Xuất lịch sử
+            </button>
+            <button onclick="clearHistory()" class="btn-action" style="background: linear-gradient(135deg, var(--danger), #dc2626);">
+                <i class="fas fa-trash me-2"></i>Xóa lịch sử
+            </button>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content" style="background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 24px; overflow: hidden;">
+                <div class="modal-header" style="border-bottom: 2px solid rgba(99, 102, 241, 0.3); background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3)); padding: 2rem;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">
+                            <i class="fas fa-envelope-open-text"></i>
+                        </div>
+                        <div>
+                            <h4 class="modal-title text-white mb-0" style="font-weight: 700;">Chi tiết Email</h4>
+                            <small class="text-muted" id="modalTimestamp"></small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" style="opacity: 0.8;"></button>
+                </div>
+                <div class="modal-body text-white" id="detailContent" style="padding: 2rem;"></div>
+                <div class="modal-footer" style="border-top: 2px solid rgba(99, 102, 241, 0.3); padding: 1.5rem 2rem; background: rgba(15, 23, 42, 0.5);">
+                    <button type="button" class="btn-action" data-bs-dismiss="modal" style="min-width: 120px;">
+                        <i class="fas fa-times me-2"></i>Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const historyData = {{ history_json|safe }};
+
+        function filterHistory(level, btn) {
+            const items = document.querySelectorAll('.timeline-item');
+            items.forEach(item => {
+                const threat = item.getAttribute('data-threat');
+                const status = item.getAttribute('data-status');
+                if (level === 'all') {
+                    item.style.display = 'flex';
+                } else if (level === 'error') {
+                    item.style.display = status === 'error' ? 'flex' : 'none';
+                } else {
+                    item.style.display = threat === level ? 'flex' : 'none';
+                }
+            });
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function openDetail(index){
+            const item = historyData[index];
+            if(!item){ return; }
+            const headers = item.headers || {};
+            const assessment = item.final_assessment || {};
+            const rules = ((item.rule_analysis||{}).triggered_rules)||[];
+            const ml = item.ml_analysis || {};
+            const bodySnippet = item.body_snippet || '';
+            const processingTime = item.processing_time || 0;
+            const timestamp = item.timestamp || '';
+            
+            // Threat level colors
+            const threatLevel = (assessment.threat_level || 'UNKNOWN').toUpperCase();
+            let threatColor = '#94a3b8';
+            let threatBg = 'rgba(148, 163, 184, 0.2)';
+            if (threatLevel === 'CRITICAL') {
+                threatColor = '#ef4444';
+                threatBg = 'rgba(239, 68, 68, 0.2)';
+            } else if (threatLevel === 'HIGH') {
+                threatColor = '#f87171';
+                threatBg = 'rgba(248, 113, 113, 0.2)';
+            } else if (threatLevel === 'MEDIUM') {
+                threatColor = '#f59e0b';
+                threatBg = 'rgba(245, 158, 11, 0.2)';
+            } else if (threatLevel === 'LOW') {
+                threatColor = '#10b981';
+                threatBg = 'rgba(16, 185, 129, 0.2)';
+            }
+            
+            // Format timestamp
+            let formattedTime = '';
+            if (timestamp) {
+                try {
+                    const date = new Date(timestamp);
+                    formattedTime = date.toLocaleString('vi-VN', {
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } catch(e) {
+                    formattedTime = timestamp;
+                }
+            }
+            
+            const html = `
+                <style>
+                    .detail-card {
+                        background: rgba(30, 41, 59, 0.6);
+                        border: 2px solid rgba(255, 255, 255, 0.1);
+                        border-radius: 16px;
+                        padding: 1.5rem;
+                        margin-bottom: 1.5rem;
+                        transition: all 0.3s;
+                    }
+                    .detail-card:hover {
+                        border-color: rgba(99, 102, 241, 0.5);
+                        transform: translateY(-2px);
+                    }
+                    .detail-label {
+                        font-size: 0.85rem;
+                        color: #94a3b8;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        font-weight: 600;
+                        margin-bottom: 0.5rem;
+                    }
+                    .detail-value {
+                        font-size: 1.1rem;
+                        color: #e2e8f0;
+                        font-weight: 500;
+                    }
+                    .threat-badge-large {
+                        display: inline-block;
+                        padding: 1rem 2rem;
+                        border-radius: 12px;
+                        font-weight: 800;
+                        font-size: 1.5rem;
+                        text-transform: uppercase;
+                        border: 3px solid;
+                    }
+                    .info-row {
+                        display: flex;
+                        align-items: center;
+                        gap: 1rem;
+                        padding: 1rem;
+                        background: rgba(15, 23, 42, 0.5);
+                        border-radius: 12px;
+                        margin-bottom: 0.75rem;
+                    }
+                    .info-row i {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 1.2rem;
+                    }
+                </style>
+                
+                <!-- Email Info Card -->
+                <div class="detail-card">
+                    <div class="detail-label"><i class="fas fa-envelope me-2"></i>Thông tin Email</div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="info-row">
+                                <i class="fas fa-user" style="background: rgba(99, 102, 241, 0.2); color: var(--primary);"></i>
+                                <div style="flex: 1;">
+                                    <div class="detail-label">From</div>
+                                    <div class="detail-value">${headers.from||'N/A'}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-row">
+                                <i class="fas fa-user-check" style="background: rgba(16, 185, 129, 0.2); color: var(--success);"></i>
+                                <div style="flex: 1;">
+                                    <div class="detail-label">To</div>
+                                    <div class="detail-value">${headers.to||'N/A'}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-row">
+                                <i class="fas fa-tag" style="background: rgba(245, 158, 11, 0.2); color: var(--warning);"></i>
+                                <div style="flex: 1;">
+                                    <div class="detail-label">Subject</div>
+                                    <div class="detail-value">${headers.subject||'N/A'}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Threat Assessment Card -->
+                <div class="detail-card" style="border-color: ${threatColor}; background: ${threatBg};">
+                    <div class="detail-label"><i class="fas fa-shield-alt me-2"></i>Đánh giá mức độ nguy hiểm</div>
+                    <div class="text-center mb-3">
+                        <span class="threat-badge-large" style="color: ${threatColor}; border-color: ${threatColor}; background: ${threatBg};">
+                            ${threatLevel}
+                        </span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="info-row">
+                                <i class="fas fa-percentage" style="background: rgba(99, 102, 241, 0.2); color: var(--primary);"></i>
+                                <div style="flex: 1;">
+                                    <div class="detail-label">Độ tin cậy</div>
+                                    <div class="detail-value" style="font-size: 1.5rem; font-weight: 700;">${assessment.confidence_score||0}%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-row">
+                                <i class="fas fa-clock" style="background: rgba(139, 92, 246, 0.2); color: var(--secondary);"></i>
+                                <div style="flex: 1;">
+                                    <div class="detail-label">Thời gian xử lý</div>
+                                    <div class="detail-value" style="font-size: 1.5rem; font-weight: 700;">${processingTime}s</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    ${formattedTime ? `<div class="mt-3 text-center"><small class="text-muted"><i class="fas fa-calendar me-1"></i>${formattedTime}</small></div>` : ''}
+                </div>
+                
+                <!-- Rules Card -->
+                <div class="detail-card">
+                    <div class="detail-label"><i class="fas fa-gavel me-2"></i>Rules vi phạm (${rules.length})</div>
+                    ${rules.length > 0 ? `
+                        <div class="row g-2">
+                            ${rules.map(r => {
+                                const severity = (r.severity || 'LOW').toUpperCase();
+                                let badgeColor = 'bg-secondary';
+                                if (severity === 'CRITICAL') badgeColor = 'bg-danger';
+                                else if (severity === 'HIGH') badgeColor = 'bg-danger';
+                                else if (severity === 'MEDIUM') badgeColor = 'bg-warning text-dark';
+                                else badgeColor = 'bg-info text-dark';
+                                
+                                return `
+                                    <div class="col-md-6">
+                                        <div class="info-row">
+                                            <i class="fas fa-exclamation-circle" style="background: rgba(245, 158, 11, 0.2); color: var(--warning);"></i>
+                                            <div style="flex: 1;">
+                                                <div class="detail-value">${(r.name||'').replaceAll('_',' ').replace(/\b\w/g, l => l.toUpperCase())}</div>
+                                                <div class="small text-muted mt-1">${r.description||''}</div>
+                                                <div class="mt-2">
+                                                    <span class="badge ${badgeColor}">${severity}</span>
+                                                    ${r.score ? `<span class="badge bg-secondary ms-2">${r.score} điểm</span>` : ''}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : `
+                        <div class="info-row" style="background: rgba(16, 185, 129, 0.1); border-color: var(--success);">
+                            <i class="fas fa-check-circle" style="background: rgba(16, 185, 129, 0.2); color: var(--success);"></i>
+                            <div style="flex: 1;">
+                                <div class="detail-value text-success">Không có rules nào bị vi phạm</div>
+                            </div>
+                        </div>
+                    `}
+                </div>
+                
+                <!-- ML Analysis Card -->
+                <div class="detail-card">
+                    <div class="detail-label"><i class="fas fa-robot me-2"></i>Phân tích Machine Learning</div>
+                    ${ml.prediction ? `
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="info-row">
+                                    <i class="fas fa-brain" style="background: rgba(99, 102, 241, 0.2); color: var(--primary);"></i>
+                                    <div style="flex: 1;">
+                                        <div class="detail-label">Dự đoán</div>
+                                        <div class="detail-value">
+                                            <span class="badge ${ml.prediction === 'phishing' || ml.prediction === 'spam' ? 'bg-danger' : 'bg-success'}" style="font-size: 1rem; padding: 0.5rem 1rem;">
+                                                ${ml.prediction.toUpperCase()}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-row">
+                                    <i class="fas fa-chart-line" style="background: rgba(139, 92, 246, 0.2); color: var(--secondary);"></i>
+                                    <div style="flex: 1;">
+                                        <div class="detail-label">Độ tin cậy</div>
+                                        <div class="detail-value" style="font-size: 1.5rem; font-weight: 700;">
+                                            ${(ml.confidence * 100).toFixed(1)}%
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="info-row" style="background: rgba(148, 163, 184, 0.1);">
+                            <i class="fas fa-info-circle" style="background: rgba(148, 163, 184, 0.2); color: #94a3b8;"></i>
+                            <div style="flex: 1;">
+                                <div class="detail-value text-muted">ML model chưa được train hoặc không khả dụng</div>
+                            </div>
+                        </div>
+                    `}
+                </div>
+                
+                <!-- Content Card -->
+                <div class="detail-card">
+                    <div class="detail-label"><i class="fas fa-file-alt me-2"></i>Nội dung Email (tóm tắt)</div>
+                    <div style="background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.5rem; max-height: 300px; overflow-y: auto;">
+                        <pre style="white-space: pre-wrap; word-wrap: break-word; color: #94a3b8; margin: 0; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.6;">${bodySnippet || 'Không có nội dung'}</pre>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detailContent').innerHTML = html;
+            
+            // Update timestamp in header
+            if (formattedTime) {
+                document.getElementById('modalTimestamp').textContent = formattedTime;
+            }
+        }
+
+        function exportHistory() {
+            const dataStr = JSON.stringify(historyData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = 'analysis_history.json';
+            link.click();
+        }
+
+        function clearHistory() {
+            if (confirm('Bạn có chắc chắn muốn xóa toàn bộ lịch sử? Hành động này không thể hoàn tác.')) {
+                fetch('/api/history/clear', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Đã xóa toàn bộ lịch sử thành công!');
+                        location.reload();
+                    } else {
+                        alert('Lỗi: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Đã xảy ra lỗi khi xóa lịch sử');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

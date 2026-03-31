@@ -1,0 +1,15 @@
+Content-Type: multipart/mixed; boundary="===============1136141823011713622=="
+MIME-Version: 1.0
+Subject: Test HAM - Hello
+From: sender@test.local
+To: user@company.com
+
+--===============1136141823011713622==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+This is a safe ham message.
+Regards,
+Lab
+--===============1136141823011713622==--

@@ -1,0 +1,22 @@
+Content-Type: multipart/mixed; boundary="===============4335068187894439922=="
+MIME-Version: 1.0
+Subject: URGENT: Verify your account NOW
+From: no-reply@trusted-bank.example
+Reply-To: attacker@phish.example
+To: user@company.com
+X-Test-Flag: simulate-spam
+
+--===============4335068187894439922==
+Content-Type: text/html; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+<html>
+  <body>
+    <p>Dear user,<br>
+       Your account will be locked. <a href="http://malicious.local/fake-login">Click here to verify</a> immediately.</p>
+    <p>Regards,<br>Trusted Bank</p>
+  </body>
+</html>
+
+--===============4335068187894439922==--

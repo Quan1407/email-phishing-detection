@@ -1,0 +1,40 @@
+{
+  "threat_thresholds": {
+    "LOW": 10,
+    "MEDIUM": 25,
+    "HIGH": 50,
+    "CRITICAL": 75
+  },
+  "ml_models": ["logistic_regression", "svm", "random_forest", "xgboost"],
+  "default_model": "xgboost",
+  "enable_rule_engine": true,
+  "enable_ml_classifier": true,
+  "output_format": "json",
+  "save_results": true,
+  "dashboard": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": false
+  },
+  "security_features": {
+    "check_spf": true,
+    "check_dkim": true,
+    "check_dmarc": true,
+    "analyze_urls": true,
+    "analyze_attachments": true
+  },
+  "feature_extraction": {
+    "tfidf_max_features": 1000,
+    "tfidf_ngram_range": [1, 2],
+    "tfidf_min_df": 2,
+    "tfidf_max_df": 0.95,
+    "enable_text_entropy": true,
+    "enable_domain_analysis": true
+  },
+  "rule_engine": {
+    "max_url_length": 200,
+    "suspicious_tlds": [".tk", ".ml", ".ga", ".cf", ".click", ".download"],
+    "shortened_domains": ["bit.ly", "tinyurl.com", "goo.gl", "t.co"],
+    "legitimate_domains": ["gmail.com", "outlook.com", "yahoo.com"]
+  }
+}

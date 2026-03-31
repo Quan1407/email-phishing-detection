@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Quả Phân Tích Thư Mục</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .header .meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .stat-card.success .value { color: var(--success); }
+        .stat-card.danger .value { color: var(--danger); }
+        .stat-card.warning .value { color: var(--warning); }
+        .stat-card.primary .value { color: var(--primary); }
+
+        .chart-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-table-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .results-table-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row {
+            display: none;
+        }
+
+        .detail-row.show {
+            display: table-row;
+        }
+
+        .detail-content {
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .info-section {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title i {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .info-item {
+            background: rgba(30, 41, 59, 0.3);
+            border-left: 4px solid;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 0.75rem 0;
+        }
+
+        .info-item.warning {
+            border-left-color: var(--warning);
+        }
+
+        .info-item.success {
+            border-left-color: var(--success);
+        }
+
+        .stage-row {
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+            padding: 0.75rem 0;
+        }
+
+        .stage-card {
+            min-width: 120px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stage-card i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-success { color: var(--success); }
+        .stage-error { color: var(--danger); }
+        .stage-skipped { color: var(--text-secondary); }
+
+        .metric-display {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric-box {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .metric-box h4 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-box h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .rule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .rule-card {
+            background: rgba(30, 41, 59, 0.5);
+            border-left: 4px solid var(--warning);
+            border-radius: 6px;
+            padding: 1rem;
+        }
+
+        .threat-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .threat-low { 
+            background: rgba(16, 185, 129, 0.2); 
+            color: var(--success); 
+            border: 1px solid var(--success); 
+        }
+        .threat-medium { 
+            background: rgba(245, 158, 11, 0.2); 
+            color: var(--warning); 
+            border: 1px solid var(--warning); 
+        }
+        .threat-high { 
+            background: rgba(239, 68, 68, 0.2); 
+            color: #f87171; 
+            border: 1px solid #f87171; 
+        }
+        .threat-critical { 
+            background: rgba(239, 68, 68, 0.3); 
+            color: var(--danger); 
+            border: 1px solid var(--danger); 
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+        }
+
+        .ml-badge {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .ml-badge.spam { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .ml-badge.phishing { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .ml-badge.ham { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .ml-badge.legit { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+
+        .progress-bar {
+            width: 80px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .file-error {
+            font-size: 0.75rem;
+            color: var(--danger);
+            margin-top: 0.25rem;
+        }
+
+        .btn-detail {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-detail:hover {
+            background: #4f46e5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .nav-buttons {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .badge-secondary { background: rgba(148, 163, 184, 0.2); color: var(--text-secondary); }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-buttons">
+        <a href="{{ url_for('index') }}" class="nav-btn" title="Dashboard">
+            <i class="fas fa-home"></i>
+        </a>
+        <a href="{{ url_for('analysis_history_page') }}" class="nav-btn" title="Lịch sử">
+            <i class="fas fa-history"></i>
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-folder-open me-2"></i>Kết Quả Phân Tích Thư Mục</h1>
+            <div class="meta">
+                <i class="fas fa-clock me-1"></i>
+                {{ results.get('summary', {}).get('analysis_timestamp', 'N/A') }}
+                <span class="mx-2">|</span>
+                <i class="fas fa-file me-1"></i>
+                {{ results.get('summary', {}).get('total_emails', 0) }} file
+            </div>
+        </div>
+
+        {% set summary = results.get('summary', {}) %}
+        
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card primary">
+                <div class="value">{{ summary.get('total_emails', 0) }}</div>
+                <div class="label">Tổng file</div>
+            </div>
+            <div class="stat-card success">
+                <div class="value">{{ summary.get('successful_analyses', 0) }}</div>
+                <div class="label">Thành công</div>
+            </div>
+            <div class="stat-card danger">
+                <div class="value">{{ summary.get('high_risk_emails', 0) }}</div>
+                <div class="label">Nguy hiểm</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="value">{{ summary.get('failed_analyses', 0) }}</div>
+                <div class="label">Thất bại</div>
+            </div>
+        </div>
+
+        <!-- Threat Distribution Chart -->
+        {% if chart_data and chart_data.get('threat_distribution') %}
+        <div class="chart-section">
+            <h3><i class="fas fa-chart-bar"></i> Phân Bố Mức Độ Nguy Hiểm</h3>
+            <div id="threatDistChart"></div>
+        </div>
+        {% endif %}
+
+        <!-- Detailed Results Table -->
+        <div class="results-table-section">
+            <h3><i class="fas fa-table"></i> Kết Quả Chi Tiết ({{ results.get('individual_results', [])|length }} file)</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30px;"></th>
+                            <th>File</th>
+                            <th>Mức độ</th>
+                            <th>Điểm Rule</th>
+                            <th>ML Dự đoán</th>
+                            <th>Độ tin cậy</th>
+                            <th>Thời gian</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results.get('individual_results', []) %}
+                        {% set file_path = result.get('email_path', 'Unknown') %}
+                        {% set file_name = file_path.split('/')[-1] if '/' in file_path else file_path.split('\\')[-1] %}
+                        {% set rule_analysis = result.get('rule_analysis', {}) %}
+                        {% set ml_analysis = result.get('ml_analysis', {}) %}
+                        {% set final_assessment = result.get('final_assessment', {}) %}
+                        {% set loop_index = loop.index0 %}
+                        <tr>
+                            <td>
+                                <button class="btn-detail" onclick="toggleDetail({{ loop_index }})" id="btn-{{ loop_index }}">
+                                    <i class="fas fa-chevron-down" id="icon-{{ loop_index }}"></i>
+                                </button>
+                            </td>
+                            <td>
+                                <div class="file-name">
+                                    <i class="fas fa-file me-1" style="color: var(--primary);"></i>
+                                    {{ file_name[:50] }}{% if file_name|length > 50 %}...{% endif %}
+                                </div>
+                                {% if result.get('status') == 'error' %}
+                                <div class="file-error">
+                                    {{ result.get('error', 'Unknown error')[:60] }}{% if result.get('error', '')|length > 60 %}...{% endif %}
+                                </div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if result.get('status') == 'success' %}
+                                    {% set threat_level = final_assessment.get('threat_level', 'UNKNOWN') %}
+                                    <span class="threat-badge threat-{{ threat_level.lower() }}">{{ threat_level }}</span>
+                                {% else %}
+                                    <span class="badge badge-secondary">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if result.get('status') == 'success' and rule_analysis %}
+                                    {% set rule_score = rule_analysis.get('total_score', 0) %}
+                                    <span class="score-badge">{{ rule_score }}</span>
+                                    {% if rule_analysis.get('triggered_rules') %}
+                                    <br><small style="color: var(--text-secondary); font-size: 0.75rem;">
+                                        {{ rule_analysis.get('triggered_rules')|length }} rules
+                                    </small>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="badge badge-secondary">-</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if result.get('status') == 'success' and ml_analysis %}
+                                    {% set ml_pred = ml_analysis.get('prediction', 'N/A') %}
+                                    {% set pred_lower = ml_pred.lower() if ml_pred else 'n/a' %}
+                                    <span class="ml-badge {{ pred_lower }}">
+                                        {{ ml_pred }}
+                                    </span>
+                                    {% if ml_analysis.get('confidence') %}
+                                    <br><small style="color: var(--text-secondary); font-size: 0.75rem;">
+                                        {{ "%.1f"|format(ml_analysis.get('confidence', 0) * 100) }}%
+                                    </small>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="badge badge-secondary">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if result.get('status') == 'success' %}
+                                    {% set conf_score = final_assessment.get('confidence_score', 0) %}
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: {{ conf_score }}%;"></div>
+                                        </div>
+                                        <span style="font-size: 0.85rem; min-width: 40px;">{{ conf_score }}%</span>
+                                    </div>
+                                {% else %}
+                                    <span>-</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span style="color: var(--text-secondary); font-size: 0.85rem;">
+                                    {{ "%.2f"|format(result.get('processing_time', 0)) }}s
+                                </span>
+                            </td>
+                            <td>
+                                {% if result.get('status') == 'success' %}
+                                    <span class="badge badge-success">
+                                        <i class="fas fa-check me-1"></i>Thành công
+                                    </span>
+                                {% else %}
+                                    <span class="badge badge-danger">
+                                        <i class="fas fa-times me-1"></i>Thất bại
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <!-- Detail Row -->
+                        <tr class="detail-row" id="detail-{{ loop_index }}">
+                            <td colspan="8">
+                                <div class="detail-content">
+                                    {% if result.get('status') == 'success' %}
+                                    <!-- Risk Factors -->
+                                    <div class="info-section">
+                                        <div class="section-title">
+                                            <i class="fas fa-info-circle"></i>
+                                            <span>Yếu tố rủi ro</span>
+                                        </div>
+                                        {% for factor in final_assessment.get('risk_factors', []) %}
+                                        <div class="info-item warning">
+                                            <i class="fas fa-exclamation-circle me-2"></i>{{ factor }}
+                                        </div>
+                                        {% endfor %}
+                                        {% if not final_assessment.get('risk_factors') %}
+                                        <p style="color: var(--text-secondary);">Không phát hiện yếu tố rủi ro đáng kể</p>
+                                        {% endif %}
+                                    </div>
+
+                                    <!-- Recommendations -->
+                                    <div class="info-section">
+                                        <div class="section-title">
+                                            <i class="fas fa-lightbulb"></i>
+                                            <span>Khuyến nghị</span>
+                                        </div>
+                                        {% for rec in final_assessment.get('recommendations', []) %}
+                                        <div class="info-item success">
+                                            <i class="fas fa-check-circle me-2"></i>{{ rec }}
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+
+                                    <!-- Processing Stages -->
+                                    {% if result.get('stages') %}
+                                    <div class="info-section">
+                                        <div class="section-title">
+                                            <i class="fas fa-cogs"></i>
+                                            <span>Các giai đoạn xử lý</span>
+                                        </div>
+                                        <div class="stage-row">
+                                            {% for stage_name, stage_info in result.get('stages', {}).items() %}
+                                            <div class="stage-card">
+                                                {% if stage_info.get('status') == 'success' %}
+                                                <i class="fas fa-check-circle stage-success"></i>
+                                                {% elif stage_info.get('status') == 'error' %}
+                                                <i class="fas fa-times-circle stage-error"></i>
+                                                {% else %}
+                                                <i class="fas fa-minus-circle stage-skipped"></i>
+                                                {% endif %}
+                                                <h6 style="font-size: 0.75rem; margin-top: 0.5rem;">{{ stage_name.replace('_', ' ').title() }}</h6>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    {% endif %}
+
+                                    <!-- Header & SA Analysis -->
+                                    {% if rule_analysis %}
+                                    <div class="info-section">
+                                        <div class="section-title">
+                                            <i class="fas fa-gavel"></i>
+                                            <span>Phân tích Header & Sender Authentication (SA)</span>
+                                        </div>
+                                        {% set sa_details = rule_analysis.get('sa_details', {}) %}
+                                        {% set sa_score = rule_analysis.get('sa_score', 0) %}
+                                        
+                                        {% if sa_score > 0 %}
+                                        <div style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid var(--danger); border-radius: 6px; padding: 1rem; margin-bottom: 1rem;">
+                                            <h6 style="margin-bottom: 0.5rem;"><i class="fas fa-shield-alt me-2"></i>Sender Authentication Score: <strong style="color: var(--danger);">{{ sa_score }}</strong></h6>
+                                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                                {% if sa_details.get('spf', {}).get('status') != 'pass' %}
+                                                <span class="badge badge-{{ 'danger' if sa_details.spf.status == 'fail' else 'warning' }}">
+                                                    SPF: {{ sa_details.spf.status|upper }} ({{ sa_details.spf.score }} điểm)
+                                                </span>
+                                                {% endif %}
+                                                {% if sa_details.get('dkim', {}).get('status') != 'pass' %}
+                                                <span class="badge badge-{{ 'danger' if sa_details.dkim.status == 'fail' else 'warning' }}">
+                                                    DKIM: {{ sa_details.dkim.status|upper }} ({{ sa_details.dkim.score }} điểm)
+                                                </span>
+                                                {% endif %}
+                                                {% if sa_details.get('dmarc', {}).get('status') != 'pass' %}
+                                                <span class="badge badge-{{ 'danger' if sa_details.dmarc.status == 'fail' else 'warning' }}">
+                                                    DMARC: {{ sa_details.dmarc.status|upper }} ({{ sa_details.dmarc.score }} điểm)
+                                                </span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        {% else %}
+                                        <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success); border-radius: 6px; padding: 1rem; margin-bottom: 1rem;">
+                                            <h6 style="margin-bottom: 0.5rem;"><i class="fas fa-shield-alt me-2"></i>Sender Authentication: <strong style="color: var(--success);">PASS</strong></h6>
+                                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                                <span class="badge badge-success">SPF: PASS</span>
+                                                <span class="badge badge-success">DKIM: PASS</span>
+                                                <span class="badge badge-success">DMARC: PASS</span>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        <div class="metric-display">
+                                            <div class="metric-box">
+                                                <h4 style="color: var(--danger);">{{ rule_analysis.get('total_score', 0) }}</h4>
+                                                <small style="color: var(--text-secondary);">Điểm vi phạm Header & SA</small>
+                                            </div>
+                                            <div class="metric-box">
+                                                <h4 style="color: var(--warning);">{{ rule_analysis.get('triggered_rules', [])|length }}</h4>
+                                                <small style="color: var(--text-secondary);">Rules vi phạm</small>
+                                            </div>
+                                        </div>
+                                        {% if rule_analysis.get('triggered_rules') %}
+                                        <div class="rule-list">
+                                            {% for rule in rule_analysis.get('triggered_rules', []) %}
+                                            <div class="rule-card">
+                                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                                    <div>
+                                                        <strong>{{ rule.get('name', 'Unknown').replace('_', ' ').title() }}</strong>
+                                                        <p style="color: var(--text-secondary); margin: 0.5rem 0; font-size: 0.85rem;">{{ rule.get('description', 'No description') }}</p>
+                                                        {% if rule.get('details') %}
+                                                        <small style="color: var(--text-secondary);"><strong>Chi tiết:</strong> {{ rule.get('details') }}</small>
+                                                        {% endif %}
+                                                    </div>
+                                                    <span class="badge badge-{{ 'danger' if rule.get('severity') == 'CRITICAL' else 'warning' }}">
+                                                        {{ rule.get('severity', 'LOW') }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                        {% else %}
+                                        <div class="info-item success">
+                                            <i class="fas fa-check me-2"></i>Không có rule nào bị vi phạm
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endif %}
+
+                                    <!-- ML Analysis -->
+                                    {% if ml_analysis %}
+                                    <div class="info-section">
+                                        <div class="section-title">
+                                            <i class="fas fa-robot"></i>
+                                            <span>Phân tích Body & Subject (Machine Learning)</span>
+                                        </div>
+                                        <div class="metric-display">
+                                            <div class="metric-box">
+                                                <h5>Dự đoán</h5>
+                                                <h4 style="color: var(--warning);">{{ ml_analysis.get('prediction', 'Unknown') }}</h4>
+                                            </div>
+                                            <div class="metric-box">
+                                                <h5>Độ tin cậy</h5>
+                                                <h4 style="color: var(--success);">{{ "%.2f"|format(ml_analysis.get('confidence', 0)) }}</h4>
+                                            </div>
+                                        </div>
+                                        {% if ml_analysis.get('probabilities') %}
+                                        <h6 style="margin: 1.5rem 0 1rem 0; font-weight: 600;">Xác suất dự đoán:</h6>
+                                        {% for class_name, probability in ml_analysis.get('probabilities', {}).items() %}
+                                        <div style="margin-bottom: 1rem;">
+                                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                                <span>{{ class_name.title() }}</span>
+                                                <span class="badge badge-primary">{{ "%.1f"|format(probability * 100) }}%</span>
+                                            </div>
+                                            <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                                                <div style="height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: {{ probability * 100 }}%; border-radius: 4px;"></div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                        {% endif %}
+                                    </div>
+                                    {% endif %}
+                                    {% else %}
+                                    <div class="info-section">
+                                        <p style="color: var(--danger);">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            {{ result.get('error', 'Unknown error') }}
+                                        </p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="fas fa-home"></i>Về Dashboard
+            </a>
+            <a href="{{ url_for('analysis_history_page') }}" class="btn btn-secondary">
+                <i class="fas fa-history"></i>Lịch sử
+            </a>
+            <button onclick="exportResults()" class="btn btn-success">
+                <i class="fas fa-download"></i>Xuất JSON
+            </button>
+            <button onclick="clearHistory()" class="btn" style="background: var(--danger); color: white;">
+                <i class="fas fa-trash"></i>Xóa lịch sử
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% if chart_data %}
+    <script>
+        {% if chart_data.get('threat_distribution') %}
+        var threatDistData = {{ chart_data.threat_distribution|safe }};
+        Plotly.newPlot('threatDistChart', threatDistData.data, threatDistData.layout, {responsive: true});
+        {% endif %}
+    </script>
+    {% endif %}
+    <script>
+        function toggleDetail(index) {
+            const detailRow = document.getElementById('detail-' + index);
+            const icon = document.getElementById('icon-' + index);
+            
+            if (detailRow.classList.contains('show')) {
+                detailRow.classList.remove('show');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                detailRow.classList.add('show');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        function exportResults() {
+            const results = {{ results|tojson }};
+            const dataStr = JSON.stringify(results, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = 'batch_analysis_results.json';
+            link.click();
+        }
+
+        function clearHistory() {
+            if (confirm('Bạn có chắc chắn muốn xóa toàn bộ lịch sử? Hành động này không thể hoàn tác.')) {
+                fetch('/api/history/clear', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Đã xóa toàn bộ lịch sử thành công!');
+                        window.location.href = '{{ url_for("index") }}';
+                    } else {
+                        alert('Lỗi: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Đã xảy ra lỗi khi xóa lịch sử');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

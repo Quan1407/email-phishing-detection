@@ -1,0 +1,124 @@
+Return-Path: <security@gmai1.com>
+Received: from mail.gmai1.com (45.67.89.123) by mx.company.com
+	Thu, 16 Nov 2023 09:15:30 +0700
+From: "Gmail Security Team" <security@gmai1.com>
+Reply-To: verify-account@secure-gmail-verification.tk
+To: user@company.com
+Subject: URGENT: Your Gmail Account Has Been Suspended - Verify Immediately
+Date: Thu, 16 Nov 2023 09:15:00 +0700
+Message-ID: <20231116091500.67890@gmai1.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="verify123"
+
+--verify123
+Content-Type: text/plain; charset=UTF-8
+
+URGENT SECURITY ALERT
+
+Dear Gmail User,
+
+We have detected suspicious activity on your Gmail account. Your account has been temporarily suspended to protect your security.
+
+SUSPICIOUS ACTIVITIES DETECTED:
+- Login attempts from unknown locations
+- Unusual email sending patterns  
+- Potential unauthorized access
+
+YOUR ACCOUNT WILL BE PERMANENTLY DELETED IN 24 HOURS if you do not verify your identity immediately.
+
+TO RESTORE YOUR ACCOUNT:
+1. Click the secure verification link below
+2. Enter your current Gmail credentials
+3. Complete the security verification process
+
+SECURE VERIFICATION LINK:
+https://secure-gmail-verification.tk/account/verify?token=abc123xyz789
+
+This link will expire in 2 hours for your security.
+
+If you do not complete verification within 24 hours, your account and all emails will be permanently lost.
+
+Gmail Security Team
+Google Inc.
+
+IMPORTANT: Do not reply to this email. This is an automated security message.
+
+--verify123
+Content-Type: text/html; charset=UTF-8
+
+<html>
+<head>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+.header { background-color: #1a73e8; color: white; padding: 20px; text-align: center; }
+.alert { background-color: #ff0000; color: white; padding: 15px; margin: 20px 0; border-radius: 5px; }
+.content { background-color: #f8f9fa; padding: 20px; margin: 20px 0; }
+.button { background-color: #1a73e8; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 20px 0; }
+.warning { background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+<img src="https://secure-gmail-verification.tk/images/gmail-logo.png" alt="Gmail" width="100">
+<h1>Gmail Security Alert</h1>
+</div>
+
+<div class="alert">
+<h2>⚠️ URGENT ACTION REQUIRED ⚠️</h2>
+<p>Your Gmail account has been suspended due to suspicious activity</p>
+</div>
+
+<div class="content">
+<h3>Security Violations Detected:</h3>
+<ul>
+<li>✗ Multiple failed login attempts from IP: 45.123.89.156 (Russia)</li>
+<li>✗ Unusual email forwarding rules detected</li>
+<li>✗ Suspicious email sending patterns</li>
+<li>✗ Account accessed from new device in China</li>
+</ul>
+
+<div class="warning">
+<h4>⏰ TIME SENSITIVE:</h4>
+<p><strong>Your account will be PERMANENTLY DELETED in 24 hours</strong></p>
+<p>All your emails, contacts, and Google Drive files will be lost forever.</p>
+</div>
+
+<h3>Immediate Action Required:</h3>
+<p>To prevent permanent account deletion, you must verify your identity now:</p>
+
+<a href="https://secure-gmail-verification.tk/account/verify?token=abc123xyz789&urgent=true" class="button">
+🔒 VERIFY ACCOUNT NOW 🔒
+</a>
+
+<p style="color: red; font-weight: bold;">This secure link expires in 2 hours!</p>
+
+<h4>Verification Process:</h4>
+<ol>
+<li>Click the secure verification button above</li>
+<li>Enter your current Gmail username and password</li>
+<li>Complete two-factor authentication if enabled</li>
+<li>Answer security questions to confirm identity</li>
+</ol>
+
+<p><strong>Why is this necessary?</strong></p>
+<p>Recent security breaches have compromised millions of accounts. We are implementing enhanced security measures to protect all Gmail users.</p>
+
+</div>
+
+<div style="background-color: #e8f0fe; padding: 15px; margin: 20px 0; font-size: 12px;">
+<p><strong>Gmail Security Team</strong><br>
+Google LLC<br>
+1600 Amphitheatre Parkway<br>
+Mountain View, CA 94043</p>
+<p>This is an automated security message. Do not reply to this email.</p>
+</div>
+
+<p style="font-size: 10px; color: gray;">
+If you believe this email was sent in error, please contact Gmail Support immediately.
+</p>
+
+</body>
+</html>
+
+--verify123--

@@ -1,0 +1,93 @@
+{
+  "email_path": "unknown",
+  "timestamp": "2025-10-06T15:03:03.142012",
+  "processing_time": 0.02,
+  "status": "success",
+  "stages": {
+    "parsing": {
+      "status": "success"
+    },
+    "rule_engine": {
+      "status": "success",
+      "rules_triggered": 2
+    },
+    "feature_extraction": {
+      "status": "success"
+    },
+    "ml_classification": {
+      "status": "success"
+    }
+  },
+  "rule_analysis": {
+    "total_score": 11,
+    "threat_level": "LOW",
+    "triggered_rules": [
+      {
+        "name": "missing_message_id",
+        "description": "Thiếu Message-ID header",
+        "severity": "LOW",
+        "score": 1,
+        "details": "Missing Message-ID header"
+      },
+      {
+        "name": "failed_authentication",
+        "description": "Thất bại xác thực SPF/DKIM/DMARC",
+        "severity": "HIGH",
+        "score": 10,
+        "details": "Failed authentication: SPF, DKIM, DMARC"
+      }
+    ],
+    "rule_categories": {
+      "header_rules": [
+        {
+          "name": "missing_message_id",
+          "description": "Thiếu Message-ID header",
+          "severity": "LOW",
+          "score": 1,
+          "details": "Missing Message-ID header"
+        }
+      ],
+      "url_rules": [],
+      "content_rules": [],
+      "security_rules": [
+        {
+          "name": "failed_authentication",
+          "description": "Thất bại xác thực SPF/DKIM/DMARC",
+          "severity": "HIGH",
+          "score": 10,
+          "details": "Failed authentication: SPF, DKIM, DMARC"
+        }
+      ]
+    },
+    "recommendations": [
+      "⚠️ Email không được xác thực - có thể giả mạo"
+    ]
+  },
+  "ml_analysis": {
+    "model": "xgboost",
+    "prediction": "spam",
+    "confidence": "0.9412147",
+    "probabilities": {
+      "ham": "0.05878532",
+      "spam": "0.9412147"
+    }
+  },
+  "final_assessment": {
+    "threat_level": "HIGH",
+    "confidence_score": 58,
+    "risk_factors": [
+      "Rule violations: 11 points",
+      "ML prediction: spam (0.94)"
+    ],
+    "recommendations": [
+      "🚨 HIGH RISK - Do not interact with this email",
+      "⚠️ Email không được xác thực - có thể giả mạo"
+    ],
+    "reasons_vi": [
+      "Thiếu Message-ID trong header (email có thể không hợp lệ)",
+      "SPF/DKIM/DMARC không đạt (nguy cơ giả mạo)",
+      "Mô hình ML dự đoán email là rủi ro (spam/phishing)"
+    ],
+    "reasons_kind": "suspicious"
+  }
+}

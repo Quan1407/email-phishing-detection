@@ -1,0 +1,147 @@
+{
+  "email_path": "unknown",
+  "timestamp": "2025-10-06T15:02:32.934242",
+  "processing_time": 0.01,
+  "status": "success",
+  "stages": {
+    "parsing": {
+      "status": "success"
+    },
+    "rule_engine": {
+      "status": "success",
+      "rules_triggered": 5
+    },
+    "feature_extraction": {
+      "status": "success"
+    },
+    "ml_classification": {
+      "status": "success"
+    }
+  },
+  "rule_analysis": {
+    "total_score": 56,
+    "threat_level": "CRITICAL",
+    "triggered_rules": [
+      {
+        "name": "from_reply_mismatch",
+        "description": "From và Reply-To khác nhau",
+        "severity": "MEDIUM",
+        "score": 5,
+        "details": "From: no-reply@trusted-bank.example, Reply-To: attacker@phish.example"
+      },
+      {
+        "name": "missing_message_id",
+        "description": "Thiếu Message-ID header",
+        "severity": "LOW",
+        "score": 1,
+        "details": "Missing Message-ID header"
+      },
+      {
+        "name": "credential_harvesting",
+        "description": "Yêu cầu thông tin đăng nhập",
+        "severity": "CRITICAL",
+        "score": 20,
+        "details": "Credential harvesting indicators: verify.*account"
+      },
+      {
+        "name": "financial_fraud",
+        "description": "Lừa đảo tài chính",
+        "severity": "CRITICAL",
+        "score": 20,
+        "details": "Financial fraud indicators: 1"
+      },
+      {
+        "name": "failed_authentication",
+        "description": "Thất bại xác thực SPF/DKIM/DMARC",
+        "severity": "HIGH",
+        "score": 10,
+        "details": "Failed authentication: SPF, DKIM, DMARC"
+      }
+    ],
+    "rule_categories": {
+      "header_rules": [
+        {
+          "name": "from_reply_mismatch",
+          "description": "From và Reply-To khác nhau",
+          "severity": "MEDIUM",
+          "score": 5,
+          "details": "From: no-reply@trusted-bank.example, Reply-To: attacker@phish.example"
+        },
+        {
+          "name": "missing_message_id",
+          "description": "Thiếu Message-ID header",
+          "severity": "LOW",
+          "score": 1,
+          "details": "Missing Message-ID header"
+        }
+      ],
+      "url_rules": [],
+      "content_rules": [
+        {
+          "name": "credential_harvesting",
+          "description": "Yêu cầu thông tin đăng nhập",
+          "severity": "CRITICAL",
+          "score": 20,
+          "details": "Credential harvesting indicators: verify.*account"
+        },
+        {
+          "name": "financial_fraud",
+          "description": "Lừa đảo tài chính",
+          "severity": "CRITICAL",
+          "score": 20,
+          "details": "Financial fraud indicators: 1"
+        }
+      ],
+      "security_rules": [
+        {
+          "name": "failed_authentication",
+          "description": "Thất bại xác thực SPF/DKIM/DMARC",
+          "severity": "HIGH",
+          "score": 10,
+          "details": "Failed authentication: SPF, DKIM, DMARC"
+        }
+      ]
+    },
+    "recommendations": [
+      "🚨 Email có nguy cơ cao - KHÔNG mở attachments hoặc click links",
+      "📧 Báo cáo email này cho IT Security team",
+      "🔐 KHÔNG cung cấp username/password qua email",
+      "💰 Xác minh thông tin tài chính qua kênh chính thức",
+      "⚠️ Email không được xác thực - có thể giả mạo"
+    ]
+  },
+  "ml_analysis": {
+    "model": "xgboost",
+    "prediction": "spam",
+    "confidence": "0.99326867",
+    "probabilities": {
+      "ham": "0.0067313313",
+      "spam": "0.99326867"
+    }
+  },
+  "final_assessment": {
+    "threat_level": "CRITICAL",
+    "confidence_score": 100,
+    "risk_factors": [
+      "Rule violations: 56 points",
+      "ML prediction: spam (0.99)"
+    ],
+    "recommendations": [
+      "🚨 HIGH RISK - Do not interact with this email",
+      "🚨 Email có nguy cơ cao - KHÔNG mở attachments hoặc click links",
+      "📧 Báo cáo email này cho IT Security team",
+      "🔐 KHÔNG cung cấp username/password qua email",
+      "💰 Xác minh thông tin tài chính qua kênh chính thức",
+      "⚠️ Email không được xác thực - có thể giả mạo"
+    ],
+    "reasons_vi": [
+      "Địa chỉ From và Reply-To không khớp (dấu hiệu giả mạo người gửi)",
+      "Thiếu Message-ID trong header (email có thể không hợp lệ)",
+      "Yêu cầu cung cấp thông tin đăng nhập/nhạy cảm",
+      "Yêu cầu giao dịch/chuyển tiền bất thường",
+      "SPF/DKIM/DMARC không đạt (nguy cơ giả mạo)",
+      "Mô hình ML dự đoán email là rủi ro (spam/phishing)"
+    ],
+    "reasons_kind": "suspicious"
+  }
+}
